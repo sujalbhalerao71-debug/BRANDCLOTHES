@@ -1,0 +1,56 @@
+[
+  {
+    "_id": "PROD-1789048479650",
+    "name": "    Men's Baggy Jeans Wide Leg Streetwear Loose Fit Denim Pants Explore stylish comfort fits ",
+    "price": 1200,
+    "category": "pants",
+    "stockBadge": "Best seller",
+    "image": "/uploads/1789048479642.jpg",
+    "video": ""
+  },
+  {
+    "_id": "PROD-1789049591005",
+    "name": " Hunter Green,  medium-weight woven fabric, cotton-linen blend, natural handfeel.",
+    "price": 500,
+    "category": "t-shirts",
+    "stockBadge": "Only 4 Left",
+    "image": "",
+    "video": "/uploads/1789049717087.mp4"
+  },
+  {
+    "_id": "PROD-1789050259123",
+    "name": "SWAVVY Men's Street Fashion Knitted Crew Neck Letter Print Long Sleeve T-Shirt",
+    "price": 900,
+    "category": "t-shirts",
+    "stockBadge": "Selling Fast",
+    "image": "/uploads/1789050259114.jpg",
+    "video": ""
+  },
+  {
+    "_id": "PROD-1789050576813",
+    "name": "Navy blue,Slim Fit Polo shirt Shop Men Polo T-Shirts at TechnoSport. Explore stylish comfort fits made ",
+    "price": 1099,
+    "category": "t-shirts",
+    "stockBadge": "Trending",
+    "image": "",
+    "video": "/uploads/1789050576756.mp4"
+  },
+  {
+    "_id": "PROD-1789051585065",
+    "name": "inen & Linen-Blend HoodiesFor a breezy, relaxed style, these lightweight alternatives offer great breathability.",
+    "price": 900,
+    "category": "hoodies",
+    "stockBadge": "Best seller",
+    "image": "/uploads/1789051585058.jpg",
+    "video": ""
+  },
+  {
+    "_id": "PROD-1789051717881",
+    "name": "Pairing a dropped-shoulder oversized hoodie or graphic tee with ultra-loose baggy jeans or cargo pants. Keeping the colors neutral ",
+    "price": 1900,
+    "category": "oversized",
+    "stockBadge": "Trending",
+    "image": "/uploads/1789051717878.jpg",
+    "video": ""
+  }
+]
