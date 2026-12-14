@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile & Account | BRAND CLOTHES Luxury Apparel</title>
+    <meta name="description" content="Manage your BRAND CLOTHES account, personal details, order history, shipping addresses, and security settings.">
+    <link rel="stylesheet" href="/css/style.css?v=2.7">
+    <!-- FontAwesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Font Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="profile-body">
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar" role="region" aria-label="VIP Privilege Announcement">
+        <div class="announcement-track">
+            <div class="announcement-group">
+                <span class="announcement-item">👑 VIP PRIVILEGE MEMBER CONSOLE &nbsp;|&nbsp; EXPRESS SHIPPING ON ALL ORDERS &nbsp;|&nbsp; DEDICATED CONCIERGE 24/7</span>
+                <span class="announcement-item">👑 VIP PRIVILEGE MEMBER CONSOLE &nbsp;|&nbsp; EXPRESS SHIPPING ON ALL ORDERS &nbsp;|&nbsp; DEDICATED CONCIERGE 24/7</span>
+                <span class="announcement-item">👑 VIP PRIVILEGE MEMBER CONSOLE &nbsp;|&nbsp; EXPRESS SHIPPING ON ALL ORDERS &nbsp;|&nbsp; DEDICATED CONCIERGE 24/7</span>
+            </div>
+            <div class="announcement-group" aria-hidden="true">
+                <span class="announcement-item">👑 VIP PRIVILEGE MEMBER CONSOLE &nbsp;|&nbsp; EXPRESS SHIPPING ON ALL ORDERS &nbsp;|&nbsp; DEDICATED CONCIERGE 24/7</span>
+                <span class="announcement-item">👑 VIP PRIVILEGE MEMBER CONSOLE &nbsp;|&nbsp; EXPRESS SHIPPING ON ALL ORDERS &nbsp;|&nbsp; DEDICATED CONCIERGE 24/7</span>
+                <span class="announcement-item">👑 VIP PRIVILEGE MEMBER CONSOLE &nbsp;|&nbsp; EXPRESS SHIPPING ON ALL ORDERS &nbsp;|&nbsp; DEDICATED CONCIERGE 24/7</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">BRAND<span>CLOTHES</span></a>
+            
+            <nav class="nav-links" id="nav-menu">
+                <a href="/">Home</a>
+                <a href="/#shop">Collection</a>
+                <a href="/wishlist">Wishlist</a>
+                <a href="/profile" class="active" style="color: #e11d48; font-weight: 700;">My Account</a>
+                <a href="/#faq">Help</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="track-btn-nav" onclick="openTrackModal()" title="Track Your Order">
+                    <i class="fa-solid fa-truck-fast"></i> <span>Track Order</span>
+                </button>
+                <a href="/wishlist" class="wishlist-icon" id="wishlist-btn" title="View Saved Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span id="wishlist-count">0</span>
+                </a>
+                <div class="cart-icon" id="cart-btn" title="View Shopping Bag" onclick="location.href='/#shop'">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count">0</span>
+                </div>
+                <a href="/profile" class="profile-nav-btn active" title="Account Dashboard" style="color: #e11d48;">
+                    <i class="fa-solid fa-circle-user"></i>
+                </a>
+                <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Profile Container -->
+    <main class="container profile-page-container">
+        
+        <!-- Profile Header Banner -->
+        <section class="profile-header-banner" id="profile-header">
+            <div class="profile-header-left">
+                <div class="profile-avatar" id="profile-avatar">
+                    <span id="avatar-initials">BC</span>
+                </div>
+                <div class="profile-header-meta">
+                    <div class="profile-name-row">
+                        <h1 id="header-user-name">Loading Account...</h1>
+                        <span class="membership-badge" id="header-membership"><i class="fa-solid fa-crown"></i> VIP Platinum</span>
+                    </div>
+                    <p class="profile-email" id="header-user-email">authenticating session...</p>
+                    <div class="profile-submeta">
+                        <span><i class="fa-solid fa-phone"></i> <span id="header-user-phone">--</span></span>
+                        <span><i class="fa-solid fa-shield-halved"></i> Verified Customer</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-header-stats">
+                <div class="stat-box" onclick="switchTab('orders')">
+                    <div class="stat-number" id="stat-orders-count">0</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="stat-box" onclick="switchTab('addresses')">
+                    <div class="stat-number" id="stat-addresses-count">0</div>
+                    <div class="stat-label">Saved Addresses</div>
+                </div>
+                <div class="stat-box" onclick="location.href='/wishlist'">
+                    <div class="stat-number" id="stat-wishlist-count">0</div>
+                    <div class="stat-label">Wishlist Items</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Dashboard Grid -->
+        <div class="profile-layout-grid">
+            
+            <!-- Side Navigation Menu -->
+            <aside class="profile-sidebar">
+                <div class="sidebar-user-brief">
+                    <span class="brief-title">ACCOUNT MANAGEMENT</span>
+                </div>
+                <nav class="profile-nav-menu">
+                    <button class="tab-btn active" data-tab="details" onclick="switchTab('details')">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Personal Details</span>
+                        <i class="fa-solid fa-chevron-right tab-arrow"></i>
+                    </button>
+                    <button class="tab-btn" data-tab="orders" onclick="switchTab('orders')">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>My Orders</span>
+                        <span class="tab-pill" id="badge-orders-pill">0</span>
+                    </button>
+                    <button class="tab-btn" data-tab="addresses" onclick="switchTab('addresses')">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Saved Addresses</span>
+                        <span class="tab-pill" id="badge-addresses-pill">0</span>
+                    </button>
+                    <button class="tab-btn" data-tab="wishlist" onclick="switchTab('wishlist')">
+                        <i class="fa-regular fa-heart"></i>
+                        <span>Wishlist</span>
+                        <span class="tab-pill" id="badge-wishlist-pill">0</span>
+                    </button>
+                    <button class="tab-btn" data-tab="security" onclick="switchTab('security')">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Security / Password</span>
+                        <i class="fa-solid fa-chevron-right tab-arrow"></i>
+                    </button>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button class="btn-logout" onclick="handleLogout()">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Dashboard Main Content Area -->
+            <section class="profile-content-area">
+
+                <!-- TAB 1: PERSONAL DETAILS -->
+                <div class="tab-pane active" id="tab-details">
+                    <div class="pane-header">
+                        <div>
+                            <h2>Personal Details</h2>
+                            <p>Manage your account identity, primary contact information, and delivery updates.</p>
+                        </div>
+                    </div>
+
+                    <form class="profile-form" id="personal-details-form" onsubmit="handleSavePersonalDetails(event)">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="input-full-name">Full Name <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-regular fa-user"></i>
+                                    <input type="text" id="input-full-name" required placeholder="e.g. Aryan Sharma">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-phone">Phone Number <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input type="tel" id="input-phone" required placeholder="e.g. +91 98765 43210">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-email">Primary Email Address <span class="req">*</span></label>
+                            <div class="input-with-icon">
+                                <i class="fa-regular fa-envelope"></i>
+                                <input type="email" id="input-email" required placeholder="aryan@example.com">
+                            </div>
+                            <small class="form-hint">Used for order receipts, tracking links, and security login notifications.</small>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label>VIP Membership Tier</label>
+                                <div class="read-only-field">
+                                    <i class="fa-solid fa-crown" style="color: #f59e0b;"></i>
+                                    <span id="display-tier">VIP Platinum</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Member Status</label>
+                                <div class="read-only-field">
+                                    <i class="fa-solid fa-circle-check" style="color: #10b981;"></i>
+                                    <span>Active & In Good Standing</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" id="btn-save-details">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                            </button>
+                            <button type="button" class="btn-secondary" onclick="resetPersonalDetailsForm()">
+                                Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 2: MY ORDERS -->
+                <div class="tab-pane" id="tab-orders">
+                    <div class="pane-header">
+                        <div>
+                            <h2>My Orders</h2>
+                            <p>Track shipment milestones, view purchased items, and download official GST tax invoices.</p>
+                        </div>
+                        <button class="btn-secondary btn-sm" onclick="loadUserProfile(true)">
+                            <i class="fa-solid fa-rotate-right"></i> Refresh
+                        </button>
+                    </div>
+
+                    <div id="orders-list-container">
+                        <!-- Dynamic orders rendered here -->
+                        <div class="loading-placeholder">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <p>Loading your orders...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: SAVED ADDRESSES -->
+                <div class="tab-pane" id="tab-addresses">
+                    <div class="pane-header">
+                        <div>
+                            <h2>Saved Shipping Addresses</h2>
+                            <p>Manage your delivery destinations for rapid one-click checkout across India.</p>
+                        </div>
+                        <button class="btn-primary btn-sm" onclick="openAddressModal()">
+                            <i class="fa-solid fa-plus"></i> Add New Address
+                        </button>
+                    </div>
+
+                    <div class="addresses-grid" id="addresses-list-container">
+                        <!-- Dynamic address cards rendered here -->
+                    </div>
+                </div>
+
+                <!-- TAB 4: WISHLIST PREVIEW -->
+                <div class="tab-pane" id="tab-wishlist">
+                    <div class="pane-header">
+                        <div>
+                            <h2>Saved Wishlist Items</h2>
+                            <p>Curated luxury streetwear pieces saved for your upcoming orders.</p>
+                        </div>
+                        <a href="/wishlist" class="btn-primary btn-sm">
+                            <i class="fa-solid fa-heart"></i> Go to Full Wishlist
+                        </a>
+                    </div>
+
+                    <div id="wishlist-preview-container">
+                        <!-- Dynamic wishlist preview cards -->
+                    </div>
+                </div>
+
+                <!-- TAB 5: SECURITY / PASSWORD -->
+                <div class="tab-pane" id="tab-security">
+                    <div class="pane-header">
+                        <div>
+                            <h2>Security & Password</h2>
+                            <p>Ensure your account security with robust password standards and session verification.</p>
+                        </div>
+                    </div>
+
+                    <form class="profile-form" id="change-password-form" onsubmit="handleChangePassword(event)">
+                        <div class="form-group">
+                            <label for="input-current-password">Current Password <span class="req">*</span></label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-key"></i>
+                                <input type="password" id="input-current-password" required placeholder="Enter current password">
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="input-new-password">New Password <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input type="password" id="input-new-password" required placeholder="Minimum 6 characters">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-confirm-password">Confirm New Password <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-shield-check"></i>
+                                    <input type="password" id="input-confirm-password" required placeholder="Re-type new password">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-tips-box">
+                            <h4><i class="fa-solid fa-shield-halved"></i> Password Security Recommendations:</h4>
+                            <ul>
+                                <li>Use at least 8 alphanumeric characters with mixed capitalization and symbols.</li>
+                                <li>Never share your credentials with unauthorized third parties.</li>
+                                <li>Sessions are protected with enterprise 256-bit cryptographic tokens.</li>
+                            </ul>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" id="btn-change-password">
+                                <i class="fa-solid fa-lock"></i> Update Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal: Add / Edit Shipping Address -->
+    <div class="modal-overlay" id="address-modal" role="dialog" aria-modal="true" aria-labelledby="modal-address-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-address-title"><i class="fa-solid fa-location-dot"></i> Add New Address</h3>
+                <button type="button" class="close-modal-btn" onclick="closeAddressModal()">&times;</button>
+            </div>
+            <form id="address-form" onsubmit="handleSaveAddress(event)">
+                <input type="hidden" id="modal-address-id" value="">
+                <div class="modal-body">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="addr-fullname">Full Recipient Name <span class="req">*</span></label>
+                            <input type="text" id="addr-fullname" required placeholder="e.g. Aryan Sharma">
+                        </div>
+                        <div class="form-group">
+                            <label for="addr-phone">Contact Phone Number <span class="req">*</span></label>
+                            <input type="tel" id="addr-phone" required placeholder="e.g. 9876543210">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="addr-street">Street Address & Flat / House / Building <span class="req">*</span></label>
+                        <input type="text" id="addr-street" required placeholder="e.g. Flat 402, Royal Residency, Linking Road">
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label for="addr-city">City <span class="req">*</span></label>
+                            <input type="text" id="addr-city" required placeholder="e.g. Mumbai">
+                        </div>
+                        <div class="form-group">
+                            <label for="addr-state">State <span class="req">*</span></label>
+                            <input type="text" id="addr-state" required placeholder="e.g. Maharashtra">
+                        </div>
+                        <div class="form-group">
+                            <label for="addr-pincode">PIN Code <span class="req">*</span></label>
+                            <input type="text" id="addr-pincode" required maxlength="6" placeholder="e.g. 400050">
+                        </div>
+                    </div>
+
+                    <div class="form-checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="addr-is-default">
+                            <span>Set as default shipping address</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeAddressModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" id="btn-save-address-submit">
+                        <i class="fa-solid fa-check"></i> Save Address
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Invoice / Receipt Preview & Print -->
+    <div class="modal-overlay invoice-modal-overlay" id="invoice-modal" role="dialog" aria-modal="true">
+        <div class="modal-card invoice-modal-card">
+            <div class="invoice-modal-header no-print">
+                <div class="invoice-header-left">
+                    <button type="button" class="btn-invoice-print" onclick="printInvoice()">
+                        <i class="fa-solid fa-print"></i> Print / Save PDF
+                    </button>
+                    <h3 class="invoice-modal-title">
+                        <i class="fa-solid fa-file-invoice"></i> Tax Invoice & Order Receipt
+                    </h3>
+                </div>
+                <button type="button" class="invoice-close-btn" onclick="closeInvoiceModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body invoice-modal-body" id="invoice-content-area">
+                <!-- Printable invoice rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Customer Return Request -->
+    <div class="modal-overlay" id="customer-return-modal" role="dialog" aria-modal="true" aria-labelledby="modal-return-title" style="display: none;">
+        <div class="modal-card" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 id="modal-return-title"><i class="fa-solid fa-rotate-left"></i> Request Return / Refund</h3>
+                <button type="button" class="close-modal-btn" onclick="closeCustomerReturnModal()">&times;</button>
+            </div>
+            <form id="customer-return-form" onsubmit="handleCustomerReturnSubmit(event)">
+                <input type="hidden" id="return-modal-order-id" value="">
+                <div class="modal-body" style="max-height: 75vh; overflow-y: auto;">
+                    <div id="return-modal-alert" class="return-alert" style="display: none; margin-bottom: 14px;"></div>
+
+                    <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px;">
+                            <span>Order ID:</span>
+                            <strong id="return-modal-order-display" style="font-family: monospace;">ORD-XXXX</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                            <span>Eligible Return Window:</span>
+                            <span id="return-modal-window-display" style="color: #10b981; font-weight: 600;">7 Days Policy Active</span>
+                        </div>
+                    </div>
+
+                    <!-- Select Items to Return (supports partial returns) -->
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label style="font-weight: 600; display: block; margin-bottom: 6px;">Select Items to Return <span class="req">*</span></label>
+                        <div id="return-modal-items-list" style="display: flex; flex-direction: column; gap: 10px;">
+                            <!-- Dynamically generated item checkboxes & quantity selectors -->
+                        </div>
+                    </div>
+
+                    <!-- Return Reason Dropdown -->
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label for="return-modal-reason" style="font-weight: 600; display: block; margin-bottom: 6px;">Reason for Return <span class="req">*</span></label>
+                        <select id="return-modal-reason" required style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                            <option value="" disabled selected>Select a return reason...</option>
+                            <option value="Wrong product received">Wrong product received</option>
+                            <option value="Damaged or defective product">Damaged or defective product</option>
+                            <option value="Size or fitting issue">Size or fitting issue</option>
+                            <option value="Different product received">Different product received</option>
+                            <option value="Product quality issue">Product quality issue</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Detailed Explanation -->
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label for="return-modal-comments" style="font-weight: 600; display: block; margin-bottom: 6px;">Detailed Explanation <span class="optional-text" style="color: var(--text-muted); font-size: 0.8rem;">(Optional)</span></label>
+                        <textarea id="return-modal-comments" rows="3" placeholder="Provide any additional comments, fit details, or notes for our inspection team..." style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);"></textarea>
+                    </div>
+
+                    <!-- Customer Contact Number -->
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label for="return-modal-phone" style="font-weight: 600; display: block; margin-bottom: 6px;">Contact Phone Number <span class="req">*</span></label>
+                        <input type="tel" id="return-modal-phone" required maxlength="15" placeholder="10-digit mobile number" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                        <small style="color: var(--text-muted); font-size: 0.78rem;">Used for reverse pickup coordination and automated WhatsApp updates.</small>
+                    </div>
+
+                    <!-- Optional Photo Upload -->
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label for="return-modal-photo" style="font-weight: 600; display: block; margin-bottom: 6px;">Upload Product Photo <span class="optional-text" style="color: var(--text-muted); font-size: 0.8rem;">(Optional - JPG, PNG, WebP max 5MB)</span></label>
+                        <input type="file" id="return-modal-photo" accept="image/jpeg,image/png,image/webp" style="width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem;">
+                        <small style="color: var(--text-muted); font-size: 0.78rem;">Helpful for defects, wrong items, or tag verification.</small>
+                    </div>
+
+                    <!-- Refund Calculation Summary Box -->
+                    <div id="return-modal-refund-estimate" style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-sm); padding: 12px; margin-top: 10px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.88rem; color: #166534; font-weight: 600;"><i class="fa-solid fa-calculator"></i> Estimated Refundable Amount:</span>
+                            <strong id="return-modal-refund-amt" style="font-size: 1.1rem; color: #166534;">₹0.00</strong>
+                        </div>
+                        <small style="display: block; color: #15803d; font-size: 0.76rem; margin-top: 4px;">Refund is initiated to original payment method upon physical inspection at warehouse.</small>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeCustomerReturnModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" id="btn-submit-customer-return">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Return Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: View Return Details & Status -->
+    <div class="modal-overlay" id="customer-return-details-modal" role="dialog" aria-modal="true" aria-labelledby="modal-return-details-title" style="display: none;">
+        <div class="modal-card" style="max-width: 580px;">
+            <div class="modal-header">
+                <h3 id="modal-return-details-title"><i class="fa-solid fa-clock-rotate-left"></i> Return Request Details</h3>
+                <button type="button" class="close-modal-btn" onclick="closeCustomerReturnDetailsModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="customer-return-details-content" style="max-height: 75vh; overflow-y: auto;">
+                <p style="text-align: center; color: var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Loading return details...</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-primary" onclick="closeCustomerReturnDetailsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Order Tracking (Clean Card Style) -->
+    <div class="modal-overlay track-modal-overlay" id="track-order-modal" role="dialog" aria-modal="true" aria-labelledby="track-modal-title">
+        <div class="modal-card track-modal-card">
+            <button type="button" class="track-close-btn" id="close-track-order" onclick="closeTrackModal()" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="track-header">
+                <h2 id="track-modal-title">Track Your Order</h2>
+                <p>Enter your Order ID received at checkout to view real-time status.</p>
+            </div>
+
+            <form class="track-form" onsubmit="event.preventDefault(); handleTrackOrderDirect();">
+                <input type="text" id="track-order-input" placeholder="e.g. ORD-178912..." autocomplete="off" spellcheck="false" required>
+                <button type="submit" class="btn-track-submit" id="btn-track-submit">Track</button>
+            </form>
+
+            <div id="track-result-container" class="tracking-result-area" style="display: none;">
+                <!-- Tracking steps dynamically rendered -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Minimalist Luxury Phone Sign In / Registration -->
+    <div class="modal-overlay auth-modal-overlay" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+        <div class="modal-card auth-modal-card minimalist-auth-card">
+            <button type="button" class="close-modal-btn auth-close-btn" onclick="closeAuthModal()" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="auth-brand-header">
+                <div class="auth-brand-logo" id="auth-modal-title">BRAND<span>CLOTHES</span></div>
+                <p class="auth-subtext">Enter your details to sign in or create an account</p>
+            </div>
+
+            <!-- Minimalist Single-Step Phone Sign In Form -->
+            <form id="phone-auth-form" onsubmit="handlePhoneAuthSubmit(event)">
+                <div class="form-group">
+                    <label for="auth-full-name">Full Name <span class="req">*</span></label>
+                    <div class="auth-input-wrapper">
+                        <span class="auth-input-prefix-icon"><i class="fa-regular fa-user"></i></span>
+                        <input type="text" id="auth-full-name" required placeholder="Enter your full name" autocomplete="name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-phone-number">Mobile Number <span class="req">*</span></label>
+                    <div class="auth-input-wrapper auth-phone-wrapper">
+                        <span class="auth-phone-tag">
+                            <i class="fa-solid fa-phone" style="font-size: 0.72rem; margin-right: 4px;"></i>+91
+                        </span>
+                        <input type="tel" id="auth-phone-number" required placeholder="Enter 10-digit mobile number" maxlength="10" autocomplete="tel">
+                    </div>
+                </div>
+
+                <div id="auth-validation-error" class="auth-error-msg" style="display:none;"></div>
+
+                <button type="submit" class="btn-phone-auth" id="btn-phone-auth-submit">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Continue with Phone
+                </button>
+                
+                <p class="auth-terms-note">
+                    By continuing, you agree to BRAND CLOTHES' <a href="/#faq">Terms of Service</a> &amp; <a href="/#faq">Privacy Policy</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="/" class="logo">BRAND<span>CLOTHES</span></a>
+                <p>Curators of luxury streetwear, heavy-gsm couture, and elevated daily apparel. Crafted with pride in India.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <a href="/profile">My Account</a>
+                <a href="/wishlist">Saved Wishlist</a>
+                <a href="javascript:void(0)" onclick="openTrackModal()">Track Shipment</a>
+                <a href="/#faq">Returns & Replacements</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/brandclothes.store?exln=Mnh3OXE3Z3J6NWc2" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noreferrer" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 BRAND CLOTHES. All rights reserved. Built with Corporate Enterprise Engineering.
+        </div>
+    </footer>
+
+    <!-- Profile Logic Script -->
+    <script src="/js/profile.js?v=2.7"></script>
+</body>
+</html>

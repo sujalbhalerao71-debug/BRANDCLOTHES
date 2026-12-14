@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+
+# Uploads & User Generated Content
+# Keep the folder structure but don't commit large user uploads to git
+public/uploads/*
+!public/uploads/.gitkeep
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+_backup_pre_returns/
+public/invoices/
+data/users.json
+data/returns.json
+data/wishlists.json
+
+data/orders.json

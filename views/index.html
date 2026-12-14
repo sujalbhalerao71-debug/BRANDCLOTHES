@@ -1,51 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BRAND CLOTHES | Premium Apparel Store</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%23111111'/><path d='M20 70 L20 35 L38 50 L50 25 L62 50 L80 35 L80 70 Z' fill='%23ffd700'/><circle cx='50' cy='75' r='3' fill='%23ffffff'/></svg>">
-    <link rel="stylesheet" href="/css/style.css">
+    <title>BRAND CLOTHES | Luxury Streetwear & Premium Apparel</title>
+    <meta name="description"
+        content="Discover premium streetwear, oversized tees, heavy-gsm hoodies, and denim curated for comfort and durability. Fast shipping across India.">
+
+    <!-- Open Graph & Social Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BRAND CLOTHES | Premium Streetwear Collection">
+    <meta property="og:description"
+        content="Elevate your everyday style with heavy-gsm fabrics, modern fits, and premium quality craftsmanship.">
+    <meta property="og:image" content="/uploads/1789048479642.jpg">
+    <meta name="theme-color" content="#0f1115">
+
+    <!-- <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%230f1115'/><path d='M20 70 L20 35 L38 50 L50 25 L62 50 L80 35 L80 70 Z' fill='%23e63946'/><circle cx='50' cy='75' r='4' fill='%23ffffff'/></svg>"> -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='128' fill='%23121212'/><path d='M100 180 L180 340 L256 220 L332 340 L412 180 L380 370 H132 Z' fill='%23FFC700'/><circle cx='256' cy='395' r='12' fill='%23FFFFFF'/></svg>">
+    <link rel="stylesheet" href="/css/style.css?v=2.7">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body>
-    <div class="announcement-bar">
-        🚚 FREE SHIPPING ON ALL ORDERS ABOVE ₹999 | FAST DELIVERY ACROSS INDIA | USE CODE: <strong>BRAND10</strong> FOR 10% OFF
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar" role="region" aria-label="Announcement">
+        <div class="announcement-track">
+            <div class="announcement-group">
+                <span class="announcement-item">🚚 FREE SHIPPING ON ALL ORDERS ABOVE ₹999 &nbsp;|&nbsp; ALL INDIA
+                    EXPRESS DELIVERY &nbsp;|&nbsp; USE CODE: <strong>BRAND10</strong></span>
+                <span class="announcement-item">🚚 FREE SHIPPING ON ALL ORDERS ABOVE ₹999 &nbsp;|&nbsp; ALL INDIA
+                    EXPRESS DELIVERY &nbsp;|&nbsp; USE CODE: <strong>BRAND10</strong></span>
+                <span class="announcement-item">🚚 FREE SHIPPING ON ALL ORDERS ABOVE ₹999 &nbsp;|&nbsp; ALL INDIA
+                    EXPRESS DELIVERY &nbsp;|&nbsp; USE CODE: <strong>BRAND10</strong></span>
+            </div>
+            <div class="announcement-group" aria-hidden="true">
+                <span class="announcement-item">🚚 FREE SHIPPING ON ALL ORDERS ABOVE ₹999 &nbsp;|&nbsp; ALL INDIA
+                    EXPRESS DELIVERY &nbsp;|&nbsp; USE CODE: <strong>BRAND10</strong></span>
+                <span class="announcement-item">🚚 FREE SHIPPING ON ALL ORDERS ABOVE ₹999 &nbsp;|&nbsp; ALL INDIA
+                    EXPRESS DELIVERY &nbsp;|&nbsp; USE CODE: <strong>BRAND10</strong></span>
+                <span class="announcement-item">🚚 FREE SHIPPING ON ALL ORDERS ABOVE ₹999 &nbsp;|&nbsp; ALL INDIA
+                    EXPRESS DELIVERY &nbsp;|&nbsp; USE CODE: <strong>BRAND10</strong></span>
+            </div>
+        </div>
     </div>
 
+    <!-- Navigation Bar -->
     <header class="navbar">
         <div class="nav-container">
-            <a href="#" class="logo">BRAND<span>CLOTHES</span></a>
-            
+            <a href="/" class="logo">BRAND<span>CLOTHES</span></a>
+
             <nav class="nav-links" id="nav-menu">
                 <a href="#hero">Home</a>
                 <a href="#shop">Collection</a>
+                <a href="/wishlist">Wishlist</a>
+                <a href="/profile">My Account</a>
                 <a href="#reviews">Reviews</a>
                 <a href="#faq">FAQ</a>
-                <a href="#" onclick="accessDevPortal(event)" class="admin-link"><i class="fa-solid fa-lock"></i> Dev Portal</a>
             </nav>
 
             <div class="nav-actions">
-                <div class="cart-icon" id="cart-btn">
+                <button class="track-btn-nav" onclick="openTrackModal()" title="Track Your Order">
+                    <i class="fa-solid fa-truck-fast"></i> <span>Track Order</span>
+                </button>
+                <a href="/wishlist" class="wishlist-icon" id="wishlist-btn" title="View Saved Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span id="wishlist-count">0</span>
+                </a>
+                <div class="cart-icon" id="cart-btn" title="View Shopping Bag">
                     <i class="fa-solid fa-bag-shopping"></i>
                     <span id="cart-count">0</span>
                 </div>
-                <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Navigation">
+                <a href="/profile" class="profile-nav-btn" id="profile-nav-btn" title="My Account / Profile">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+                <button class="mobile-menu-btn" id="mobile-toggle" onclick="openMobileDrawer()"
+                    aria-label="Toggle Navigation">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
     </header>
 
+    <!-- Responsive Mobile Navigation Drawer -->
+    <div class="mobile-drawer-overlay" id="mobile-drawer-overlay" onclick="closeMobileDrawer()"></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+        <div class="drawer-header">
+            <a href="/" class="logo">BRAND<span>CLOTHES</span></a>
+            <button type="button" class="drawer-close-btn" onclick="closeMobileDrawer()"
+                aria-label="Close navigation drawer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="drawer-body">
+            <a href="#hero" class="drawer-nav-item" onclick="closeMobileDrawer()"><i class="fa-solid fa-house"></i>
+                <span>Home</span></a>
+            <a href="#shop" class="drawer-nav-item" onclick="closeMobileDrawer()"><i class="fa-solid fa-shirt"></i>
+                <span>Collection</span></a>
+            <a href="/wishlist" class="drawer-nav-item"><i class="fa-solid fa-heart" style="color:#e11d48;"></i>
+                <span>Wishlist</span> <span class="drawer-badge" id="drawer-wishlist-count">0</span></a>
+            <a href="/profile" class="drawer-nav-item"><i class="fa-solid fa-user"></i> <span>My Account /
+                    Profile</span></a>
+            <a href="#reviews" class="drawer-nav-item" onclick="closeMobileDrawer()"><i class="fa-solid fa-star"></i>
+                <span>Customer Reviews</span></a>
+            <a href="#faq" class="drawer-nav-item" onclick="closeMobileDrawer()"><i
+                    class="fa-solid fa-circle-question"></i> <span>FAQ & Support</span></a>
+
+            <div class="drawer-divider"></div>
+
+            <button type="button" class="drawer-action-btn primary" onclick="closeMobileDrawer(); openTrackModal();">
+                <i class="fa-solid fa-truck-fast"></i> Track Shipment
+            </button>
+            <button type="button" class="drawer-action-btn secondary" onclick="closeMobileDrawer(); openAuthModal();"
+                id="drawer-auth-btn">
+                <i class="fa-solid fa-mobile-screen-button"></i> Sign In / Register
+            </button>
+            <a href="https://wa.me/919272433714?text=Hi%20BRAND%20CLOTHES,%20I%20have%20an%20order%20inquiry!"
+                target="_blank" rel="noopener noreferrer" class="drawer-action-btn secondary"
+                style="background:#ecfdf5; color:#059669; border-color:#a7f3d0;">
+                <i class="fa-brands fa-whatsapp"></i> VIP Concierge Support
+            </a>
+        </div>
+        <div class="drawer-footer">
+            &copy; 2026 BRAND CLOTHES • Enterprise Edition
+        </div>
+    </aside>
+
+    <!-- Hero Section -->
     <section class="hero" id="hero">
         <div class="hero-content">
             <span class="tagline">NEW ARRIVALS 2026</span>
             <h1>ELEVATE YOUR EVERYDAY STYLE</h1>
-            <p>Discover premium streetwear and luxury apparel curated for comfort, durability, and style.</p>
-            <a href="#shop" class="btn-primary">Shop Collection</a>
+            <p>Discover premium streetwear and luxury apparel curated for comfort, heavy-gsm durability, and effortless
+                silhouettes.</p>
+            <div class="hero-actions">
+                <a href="#shop" class="btn-primary"><i class="fa-solid fa-shirt"></i> Shop Collection</a>
+                <button onclick="openTrackModal()" class="btn-secondary"><i class="fa-solid fa-location-dot"></i> Track
+                    Order</button>
+            </div>
         </div>
     </section>
 
+    <!-- Main Collection -->
     <main class="container" id="shop">
         <div class="section-title">
             <h2>FEATURED COLLECTION</h2>
@@ -55,109 +155,184 @@
         <div class="filter-controls">
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="search-input" placeholder="Search t-shirts, oversized, hoodies...">
+                <input type="text" id="search-input" placeholder="Search t-shirts, oversized, hoodies, pants...">
             </div>
             <div class="category-buttons" id="category-filters">
-                <button class="filter-btn active" data-cat="all">All</button>
-                <button class="filter-btn" data-cat="T-Shirts">T-Shirts</button>
-                <button class="filter-btn" data-cat="Oversized">Oversized</button>
-                <button class="filter-btn" data-cat="Hoodies">Hoodies</button>
-                <button class="filter-btn" data-cat="Pants">Pants</button>
+                <button class="filter-btn active" data-cat="all">All Items</button>
+                <button class="filter-btn" data-cat="t-shirts">T-Shirts</button>
+                <button class="filter-btn" data-cat="oversized">Oversized</button>
+                <button class="filter-btn" data-cat="hoodies">Hoodies</button>
+                <button class="filter-btn" data-cat="pants">Pants</button>
             </div>
         </div>
 
-        <div class="product-grid" id="product-list"></div>
+        <div class="product-grid" id="product-list">
+            <!-- Shimmer Skeleton Loaders (Auto-replaced upon data arrival) -->
+            <div class="skeleton-card">
+                <div class="skeleton-shimmer skeleton-img"></div>
+                <div class="skeleton-info">
+                    <div class="skeleton-shimmer skeleton-line short"></div>
+                    <div class="skeleton-shimmer skeleton-line title"></div>
+                    <div class="skeleton-shimmer skeleton-line medium"></div>
+                    <div class="skeleton-shimmer skeleton-line btn"></div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-shimmer skeleton-img"></div>
+                <div class="skeleton-info">
+                    <div class="skeleton-shimmer skeleton-line short"></div>
+                    <div class="skeleton-shimmer skeleton-line title"></div>
+                    <div class="skeleton-shimmer skeleton-line medium"></div>
+                    <div class="skeleton-shimmer skeleton-line btn"></div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-shimmer skeleton-img"></div>
+                <div class="skeleton-info">
+                    <div class="skeleton-shimmer skeleton-line short"></div>
+                    <div class="skeleton-shimmer skeleton-line title"></div>
+                    <div class="skeleton-shimmer skeleton-line medium"></div>
+                    <div class="skeleton-shimmer skeleton-line btn"></div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-shimmer skeleton-img"></div>
+                <div class="skeleton-info">
+                    <div class="skeleton-shimmer skeleton-line short"></div>
+                    <div class="skeleton-shimmer skeleton-line title"></div>
+                    <div class="skeleton-shimmer skeleton-line medium"></div>
+                    <div class="skeleton-shimmer skeleton-line btn"></div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-shimmer skeleton-img"></div>
+                <div class="skeleton-info">
+                    <div class="skeleton-shimmer skeleton-line short"></div>
+                    <div class="skeleton-shimmer skeleton-line title"></div>
+                    <div class="skeleton-shimmer skeleton-line medium"></div>
+                    <div class="skeleton-shimmer skeleton-line btn"></div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-shimmer skeleton-img"></div>
+                <div class="skeleton-info">
+                    <div class="skeleton-shimmer skeleton-line short"></div>
+                    <div class="skeleton-shimmer skeleton-line title"></div>
+                    <div class="skeleton-shimmer skeleton-line medium"></div>
+                    <div class="skeleton-shimmer skeleton-line btn"></div>
+                </div>
+            </div>
+        </div>
     </main>
 
+    <!-- Highlights -->
     <section class="brand-highlights">
         <div class="highlights-container">
             <div class="highlight-item">
                 <i class="fa-solid fa-truck-fast"></i>
-                <h4>All India Delivery</h4>
-                <p>Dispatched within 24-48 hours</p>
+                <h4>All India Express Delivery</h4>
+                <p>Dispatched within 24 hours with real-time tracking</p>
             </div>
             <div class="highlight-item">
                 <i class="fa-solid fa-shield-halved"></i>
                 <h4>100% Quality Assured</h4>
-                <p>Premium heavy-gsm fabric</p>
+                <p>Premium 240+ GSM combed cotton & breathable fabric</p>
             </div>
-            <div class="highlight-item">
+            <div class="highlight-item highlight-clickable" id="highlight-returns" onclick="openReturnsModal()" role="button" tabindex="0" aria-label="Seamless 7-Day Returns Policy and Request" title="Click to view 7-Day Return Policy and Request a Return">
                 <i class="fa-solid fa-rotate-left"></i>
-                <h4>Easy Returns</h4>
-                <p>7-day seamless replacement</p>
+                <h4>Seamless 7-Day Returns</h4>
+                <p>Hassle-free size replacement and support</p>
             </div>
             <div class="highlight-item">
                 <i class="fa-solid fa-qrcode"></i>
-                <h4>Instant Payment</h4>
-                <p>Cards, Netbanking & UPI via Razorpay</p>
+                <h4>Razorpay Secure Checkout</h4>
+                <p>Instant UPI, Cards, NetBanking & Verification</p>
             </div>
         </div>
     </section>
 
-    <section id="reviews" class="reviews-section">
+    <!-- Reviews -->
+    <section id="reviews" class="reviews-section container">
         <div class="section-title">
-            <h2>WHAT OUR CUSTOMERS SAY</h2>
+            <h2>WHAT OUR CLIENTS SAY</h2>
             <div class="underline"></div>
         </div>
         <div class="reviews-grid">
             <div class="review-card">
                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                <p>"The oversized fit on the hoodie is absolute perfection. Heavy cotton fabric and print quality is top tier!"</p>
+                <p>"The oversized fit on the hoodie is absolute perfection. Heavy cotton fabric and print quality is top
+                    tier!"</p>
                 <strong>— Rohan M. (Verified Buyer)</strong>
             </div>
             <div class="review-card">
                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                <p>"Fast delivery and super smooth Razorpay checkout process. Got my order in just 3 days in great packaging."</p>
+                <p>"Fast delivery and super smooth Razorpay checkout process. Got my order in just 3 days in pristine
+                    packaging."</p>
                 <strong>— Sahil K. (Verified Buyer)</strong>
             </div>
             <div class="review-card">
                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                <p>"Loved the graphic tees! Pure streetwear vibe and perfect stitching. Will definitely buy more items."</p>
+                <p>"Loved the graphic tees! Pure streetwear vibe and sturdy stitching. Will definitely be a regular
+                    customer."</p>
                 <strong>— Akash P. (Verified Buyer)</strong>
             </div>
         </div>
     </section>
 
-    <section id="faq" class="faq-section">
+    <!-- FAQ -->
+    <section id="faq" class="faq-section container">
         <div class="faq-container">
             <div class="section-title">
                 <h2>FREQUENTLY ASKED QUESTIONS</h2>
                 <div class="underline"></div>
             </div>
-            
+
             <details class="faq-item">
                 <summary>How long does shipping take?</summary>
-                <p>Orders are dispatched within 24 hours and usually delivered in 3 to 5 business days across India.</p>
+                <p>Orders are dispatched within 24-48 hours and typically delivered within 3 to 5 business days across
+                    India.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How do I track my placed order?</summary>
+                <p>Click on the <strong>"Track Order"</strong> button in the navigation bar, enter your Order ID (e.g.,
+                    ORD-178912...), and see your live fulfillment progression.</p>
             </details>
 
             <details class="faq-item">
                 <summary>How do I select the right size?</summary>
-                <p>Click on the "Size Chart" link in the footer or inside the product view to check detailed chest and length measurements.</p>
+                <p>Click on the "Size Chart" link on any product card or in the footer to review detailed chest, length,
+                    and shoulder specifications.</p>
             </details>
 
             <details class="faq-item">
-                <summary>What payment options are available?</summary>
-                <p>We support all UPI apps (Google Pay, PhonePe, Paytm), Credit/Debit Cards, and Net Banking via Razorpay secure checkout.</p>
+                <summary>What payment methods do you accept?</summary>
+                <p>We support all UPI apps (Google Pay, PhonePe, Paytm), Credit/Debit cards, and NetBanking via Razorpay
+                    secure checkout.</p>
             </details>
         </div>
     </section>
 
+    <!-- Newsletter -->
     <section class="newsletter-section">
         <div class="newsletter-container">
             <h3>Join The Streetwear Club</h3>
-            <p>Subscribe to get early access to drop alerts and exclusive discount codes.</p>
-            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+            <p>Subscribe to receive early notifications on exclusive seasonal drops and VIP discount vouchers.</p>
+            <form class="newsletter-form"
+                onsubmit="event.preventDefault(); showToast('Thank you for subscribing to Brand Clothes VIP!', 'success');">
                 <input type="email" placeholder="Enter your email address..." required>
                 <button type="submit">Subscribe</button>
             </form>
         </div>
     </section>
 
+    <!-- Size Guide Modal -->
     <div class="modal-overlay" id="size-guide-modal">
         <div class="modal-box size-guide-box">
             <span class="close-btn" id="close-size-guide">&times;</span>
             <h2>Size Guide (In Inches)</h2>
-            <p>Find your perfect fit before adding to bag.</p>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">Standard tailored fit for all tees, hoodies, and
+                tops.</p>
             <div class="table-responsive">
                 <table class="size-chart-table">
                     <thead>
@@ -169,39 +344,629 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>S</strong></td><td>38"</td><td>27"</td><td>17.5"</td></tr>
-                        <tr><td><strong>M</strong></td><td>40"</td><td>28"</td><td>18.5"</td></tr>
-                        <tr><td><strong>L</strong></td><td>42"</td><td>29"</td><td>19.5"</td></tr>
-                        <tr><td><strong>XL</strong></td><td>44"</td><td>30"</td><td>20.5"</td></tr>
+                        <tr>
+                            <td><strong>S</strong></td>
+                            <td>38"</td>
+                            <td>27"</td>
+                            <td>17.5"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>M</strong></td>
+                            <td>40"</td>
+                            <td>28"</td>
+                            <td>18.5"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>L</strong></td>
+                            <td>42"</td>
+                            <td>29"</td>
+                            <td>19.5"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>XL</strong></td>
+                            <td>44"</td>
+                            <td>30"</td>
+                            <td>20.5"</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 
+    <!-- Order Tracking Modal (Clean Card Style) -->
+    <div class="modal-overlay track-modal-overlay" id="track-order-modal" role="dialog" aria-modal="true"
+        aria-labelledby="track-modal-title">
+        <div class="modal-card track-modal-card">
+            <button type="button" class="track-close-btn" id="close-track-order" onclick="closeTrackModal()"
+                aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="track-header">
+                <h2 id="track-modal-title">Track Your Order</h2>
+                <p>Enter your Order ID received at checkout to view real-time status.</p>
+            </div>
+
+            <form class="track-form" onsubmit="event.preventDefault(); handleTrackOrder();">
+                <input type="text" id="track-order-input" placeholder="e.g. ORD-178912..." autocomplete="off"
+                    spellcheck="false" required>
+                <button type="submit" class="btn-track-submit" id="btn-track-submit">Track</button>
+            </form>
+
+            <div id="tracking-result" class="tracking-result-area" style="display: none;">
+                <!-- Tracking Timeline dynamically rendered -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Seamless 7-Day Returns Modal -->
+    <div class="modal-overlay returns-modal-overlay" id="returns-modal" role="dialog" aria-modal="true"
+        aria-labelledby="returns-modal-title" style="display: none;">
+        <div class="modal-card returns-modal-card">
+            <button type="button" class="track-close-btn" id="close-returns-modal" onclick="closeReturnsModal()"
+                aria-label="Close Returns modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="returns-modal-header">
+                <div class="returns-badge-icon">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </div>
+                <div>
+                    <h2 id="returns-modal-title">Seamless 7-Day Returns</h2>
+                    <p>Hassle-free size replacement and customer care policy</p>
+                </div>
+            </div>
+
+            <!-- Scrollable Content Area -->
+            <div class="returns-modal-body">
+                <!-- Policy Section -->
+                <div id="returns-policy-view">
+                    <!-- Policy Pillars -->
+                    <div class="returns-pillars-grid">
+                        <div class="returns-pillar-item">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <div>
+                                <strong>7 Calendar Days</strong>
+                                <span>From confirmed delivery date</span>
+                            </div>
+                        </div>
+                        <div class="returns-pillar-item">
+                            <i class="fa-solid fa-shirt"></i>
+                            <div>
+                                <strong>Original Condition</strong>
+                                <span>Unworn, unwashed with tags</span>
+                            </div>
+                        </div>
+                        <div class="returns-pillar-item">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                            <div>
+                                <strong>Doorstep Pickup</strong>
+                                <span>Coordinated reverse logistics</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eligibility Requirements Checklist -->
+                    <div class="returns-info-card">
+                        <h4><i class="fa-solid fa-circle-check" style="color:#10b981;"></i> Return Eligibility Requirements</h4>
+                        <ul class="returns-rules-list">
+                            <li><strong>Confirmed Delivery:</strong> Returns can only be requested once your order has been successfully delivered by our shipping courier.</li>
+                            <li><strong>7-Day Window:</strong> Your return request must be submitted within <strong>7 calendar days</strong> from the official delivery timestamp.</li>
+                            <li><strong>Garment Condition:</strong> Apparel must be unused, unwashed, unaltered, and with all original BRAND CLOTHES tags, barcode stickers, and packaging intact.</li>
+                            <li><strong>Permitted Reasons:</strong> Sizing exchanges, fit issues, manufacturing defects, or wrong item delivered.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step-by-Step Return Process -->
+                    <div class="returns-info-card">
+                        <h4><i class="fa-solid fa-arrows-split-up-and-left" style="color:var(--accent);"></i> How the Return Process Works</h4>
+                        <div class="returns-process-flow">
+                            <div class="process-flow-step">
+                                <div class="step-circle">1</div>
+                                <div class="step-text">
+                                    <strong>Submit Request</strong>
+                                    <span>Enter your Order ID & registered phone number to verify eligibility.</span>
+                                </div>
+                            </div>
+                            <div class="process-flow-step">
+                                <div class="step-circle">2</div>
+                                <div class="step-text">
+                                    <strong>Support Review</strong>
+                                    <span>Our fulfillment team reviews and verifies your request within 24–48 hours.</span>
+                                </div>
+                            </div>
+                            <div class="process-flow-step">
+                                <div class="step-circle">3</div>
+                                <div class="step-text">
+                                    <strong>Reverse Pickup</strong>
+                                    <span>Our courier partner collects the package from your doorstep with inspection.</span>
+                                </div>
+                            </div>
+                            <div class="process-flow-step">
+                                <div class="step-circle">4</div>
+                                <div class="step-text">
+                                    <strong>Resolution Dispatched</strong>
+                                    <span>Replacement size is shipped or resolution processed upon warehouse check.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Initiate Return Trigger -->
+                    <div class="returns-action-box">
+                        <button type="button" class="btn-primary btn-initiate-return" id="btn-open-return-form" onclick="showReturnForm()">
+                            <i class="fa-solid fa-rotate-left"></i> Initiate Return Request
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Return Request Form Section (Interactive) -->
+                <div id="returns-form-view" style="display: none;">
+                    <div class="returns-form-header">
+                        <h4><i class="fa-solid fa-pen-to-square"></i> Request a Return</h4>
+                        <button type="button" class="btn-link-back" onclick="hideReturnForm()">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Policy
+                        </button>
+                    </div>
+
+                    <form id="return-request-form" onsubmit="event.preventDefault(); handleReturnRequestSubmit();">
+                        <div class="return-input-group">
+                            <label for="return-order-id">Order ID <span class="req-star">*</span></label>
+                            <input type="text" id="return-order-id" placeholder="e.g. ORD-1792335314771" autocomplete="off" spellcheck="false" required>
+                            <small>Enter the Order ID from your confirmation message or receipt.</small>
+                        </div>
+
+                        <div class="return-input-group">
+                            <label for="return-phone">Registered Phone Number <span class="req-star">*</span></label>
+                            <input type="tel" id="return-phone" placeholder="10-digit mobile number" maxlength="15" autocomplete="tel" required>
+                            <small>Required to securely verify your order ownership.</small>
+                        </div>
+
+                        <div class="return-input-group">
+                            <label for="return-reason">Reason for Return / Exchange <span class="req-star">*</span></label>
+                            <select id="return-reason" required>
+                                <option value="" disabled selected>Select a reason...</option>
+                                <option value="Wrong product received">Wrong product received</option>
+                                <option value="Damaged or defective product">Damaged or defective product</option>
+                                <option value="Size or fitting issue">Size or fitting issue</option>
+                                <option value="Different product received">Different product received</option>
+                                <option value="Product quality issue">Product quality issue</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="return-input-group">
+                            <label for="return-comments">Comments / Exchange Details <span class="optional-text">(Optional)</span></label>
+                            <textarea id="return-comments" rows="3" placeholder="Specify any sizing details (e.g. need size L instead of M) or notes"></textarea>
+                        </div>
+
+                        <div id="return-feedback-alert" class="return-alert" style="display: none;"></div>
+
+                        <div class="return-form-buttons">
+                            <button type="submit" class="btn-primary" id="btn-submit-return-final">
+                                <i class="fa-solid fa-paper-plane"></i> Submit Return Request
+                            </button>
+                            <button type="button" class="btn-secondary" onclick="hideReturnForm()">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Return Request Success Screen -->
+                <div id="returns-success-view" style="display: none;">
+                    <div class="returns-success-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3>Return Request Submitted</h3>
+                    <p id="return-success-desc">Your return request has been recorded in our system.</p>
+
+                    <div class="returns-receipt-card">
+                        <div class="receipt-row">
+                            <span>Return Request ID:</span>
+                            <strong id="return-success-ret-id" style="font-family: monospace;">RET-000000</strong>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Order ID:</span>
+                            <strong id="return-success-ord-id">ORD-000000</strong>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Status:</span>
+                            <span class="status-pill status-pending" id="return-success-status" style="font-size: 0.76rem; background: #fef3c7; color: #d97706; border: 1px solid #f59e0b;">PENDING (Under Review)</span>
+                        </div>
+                    </div>
+
+                    <p class="returns-next-steps-hint">
+                        <i class="fa-solid fa-clock-rotate-left" style="color:#d97706;"></i> Your return request has been submitted and is currently <strong>pending developer approval</strong>. Once reviewed and approved by developer, doorstep pickup instructions and schedule will be sent to your WhatsApp number.
+                    </p>
+
+                    <button type="button" class="btn-primary" onclick="closeReturnsModal()" style="width: 100%; justify-content: center; margin-top: 14px;">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UPI Payment QR Modal -->
+    <div class="modal-overlay upi-modal-overlay" id="upi-payment-modal">
+        <div class="modal-box upi-luxury-modal-box">
+            <span class="close-btn" id="close-upi-modal" onclick="closeUpiPaymentModal()" title="Close">&times;</span>
+
+            <!-- VIEW 1: Active Payment & QR Scanning View -->
+            <div id="upi-view-active">
+                <div class="upi-header-badge">
+                    <span class="upi-shield-tag"><i class="fa-solid fa-shield-halved"></i> 256-BIT ENCRYPTED UPI CHECKOUT</span>
+                </div>
+                <h2 class="upi-modal-title">Scan &amp; Pay via UPI</h2>
+                <p class="upi-modal-subtitle">Pay securely using any UPI application on your smartphone</p>
+
+                <!-- Supported UPI Brand Badges -->
+                <div class="upi-app-pills">
+                    <span class="upi-pill upi-pill-gpay"><i class="fa-brands fa-google-pay"></i> GPay</span>
+                    <span class="upi-pill upi-pill-phonepe"><i class="fa-solid fa-mobile-screen"></i> PhonePe</span>
+                    <span class="upi-pill upi-pill-paytm"><i class="fa-solid fa-wallet"></i> Paytm</span>
+                    <span class="upi-pill upi-pill-bhim"><i class="fa-solid fa-building-columns"></i> BHIM</span>
+                    <span class="upi-pill upi-pill-cred"><i class="fa-solid fa-bolt"></i> CRED</span>
+                </div>
+
+                <!-- Payable Amount Card -->
+                <div class="upi-amount-card">
+                    <div class="upi-amount-meta">
+                        <span class="upi-amount-label">PAYABLE ORDER AMOUNT</span>
+                        <span class="upi-live-badge"><span class="upi-pulse-dot"></span> LIVE</span>
+                    </div>
+                    <div class="upi-amount-val" id="upi-modal-amount">₹0.00</div>
+                    <div class="upi-invoice-notice">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span>Official Tax Invoice automatically generated &amp; dispatched</span>
+                    </div>
+                </div>
+
+                <!-- Primary Payment Method: Pay Online via Razorpay Gateway -->
+                <button type="button" id="btn-pay-gateway-direct" onclick="payViaGateway()" class="btn-gateway-checkout">
+                    <span class="gateway-main-label"><i class="fa-solid fa-credit-card"></i> Pay Online via Razorpay Gateway</span>
+                    <span class="gateway-sub-label">(Instant Verification • UPI / Cards / NetBanking)</span>
+                </button>
+
+                <div class="payment-divider-or">
+                    <span>OR SCAN QR CODE VIA ANY UPI APP</span>
+                </div>
+
+                <!-- Modern Fintech QR Scanner Frame with 4 Metallic Corner Brackets -->
+                <div class="upi-qr-scanner-frame">
+                    <span class="qr-corner top-left"></span>
+                    <span class="qr-corner top-right"></span>
+                    <span class="qr-corner bottom-left"></span>
+                    <span class="qr-corner bottom-right"></span>
+                    
+                    <div class="upi-qr-wrapper">
+                        <img id="upi-qr-image" src="" alt="UPI Payment QR Code">
+                    </div>
+                </div>
+
+                <!-- UPI ID Copy Bar -->
+                <div class="upi-id-row">
+                    <div class="upi-id-label">
+                        <i class="fa-solid fa-at"></i>
+                        <span id="upi-id-display">sujalbhalerao71@okhdfcbank</span>
+                    </div>
+                    <button type="button" onclick="copyUpiId()" class="btn-upi-copy" id="btn-copy-upi-id" title="Copy UPI ID to clipboard">
+                        <i class="fa-regular fa-copy"></i> <span>Copy</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Intent Deep-Link -->
+                <a id="upi-intent-link" href="#" class="btn-upi-intent">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Open in Installed UPI App
+                </a>
+
+                <!-- Step-by-step UPI guidance for Personal QR transfers -->
+                <div class="upi-guidance-box">
+                    <div class="guidance-icon"><i class="fa-solid fa-qrcode"></i></div>
+                    <div class="guidance-text">
+                        <strong>Personal QR Code Payment:</strong><br>
+                        Scan the QR code with any UPI app (GPay, PhonePe, Paytm), complete payment, and enter your 12-digit UTR number below to verify your order.
+                    </div>
+                </div>
+
+                <!-- UPI UTR Verification Box for Personal QR Code -->
+                <div class="upi-utr-section" id="upi-utr-section" style="margin: 10px 0 12px 0;">
+                    <div class="upi-utr-card" style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; text-align: left; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
+                        <label style="font-size: 0.8rem; font-weight: 700; color: #1e293b; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <span><i class="fa-solid fa-receipt" style="color: #4f46e5; margin-right: 5px;"></i> Enter 12-Digit UPI UTR No:</span>
+                            <span style="color: #64748b; font-size: 0.72rem; font-weight: 500;">Found on PhonePe / GPay receipt</span>
+                        </label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="upi-utr-input" maxlength="12" placeholder="e.g. 408317616216"
+                                style="flex: 1; padding: 8px 12px; font-family: monospace; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.5px; border: 1.5px solid #cbd5e1; border-radius: 7px; outline: none; background: #ffffff;">
+                            <button type="button" id="btn-verify-utr" onclick="handleManualUtrVerification()"
+                                class="btn-primary" style="padding: 8px 16px; font-size: 0.84rem; font-weight: 700; border-radius: 7px; white-space: nowrap; background: #0f172a; color: #ffffff; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                                <i class="fa-solid fa-check"></i> Verify UTR
+                            </button>
+                        </div>
+                        <p style="margin: 6px 0 0; font-size: 0.72rem; color: #64748b; line-height: 1.3;">
+                            <i class="fa-solid fa-circle-info" style="color: #3b82f6;"></i> Enter the 12 numeric digits from your UPI transaction details to immediately verify and confirm your order.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live Payment Verification Status Indicator -->
+                <div id="payment-status-indicator" class="payment-status-indicator">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i> <span>Awaiting payment completion...</span>
+                </div>
+
+                <!-- Main Action Button: Check & Verify Payment Status (Disabled by default until payment verified) -->
+                <button type="button" id="btn-confirm-upi" onclick="confirmUpiPayment()" class="btn-confirm-payment" disabled style="opacity: 0.6; cursor: not-allowed; pointer-events: none;">
+                    <i class="fa-solid fa-lock"></i> Complete Payment to Place Order
+                </button>
+
+                <!-- Unpaid Payment Reminder Alert (Triggered on unpaid/unverified submission or failed gateway attempt) -->
+                <div id="unpaid-payment-reminder" style="display: none; margin-top: 12px; padding: 12px 14px; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; text-align: left;">
+                    <div style="display: flex; align-items: flex-start; gap: 10px;">
+                        <i class="fa-solid fa-circle-exclamation" style="color: #ef4444; font-size: 1.1rem; margin-top: 2px;"></i>
+                        <div style="flex: 1;">
+                            <strong style="color: #ef4444; font-size: 0.86rem; display: block; margin-bottom: 2px;">Payment Incomplete</strong>
+                            <p id="unpaid-reminder-text" style="color: #334155; font-size: 0.8rem; margin: 0; line-height: 1.4;">
+                                Your payment was not completed. Please complete payment to place your order.
+                            </p>
+                            <div style="margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                <button type="button" onclick="payViaGateway()" class="btn-primary" style="padding: 6px 14px; font-size: 0.8rem; font-weight: 700; border-radius: 6px; cursor: pointer;">
+                                    <i class="fa-solid fa-credit-card"></i> Pay Online via Gateway
+                                </button>
+                                <button type="button" onclick="retryPayment()" class="btn-secondary" style="padding: 6px 12px; font-size: 0.78rem; font-weight: 700; border-radius: 6px; cursor: pointer;">
+                                    <i class="fa-solid fa-rotate-right"></i> Check Again
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="upi-modal-footer-links">
+                    <a href="javascript:void(0)" onclick="openCustomerInvoiceModal()" class="upi-footer-link">
+                        <i class="fa-solid fa-file-invoice"></i> View Tax Invoice Preview
+                    </a>
+                </div>
+            </div>
+
+            <!-- VIEW 2: In-Modal Success Celebration View (Shown after payment is completed) -->
+            <div id="upi-view-success" style="display: none;">
+                <div class="success-animation-wrap">
+                    <div class="success-checkmark-circle">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                </div>
+
+                <div class="success-badge-pill">
+                    <i class="fa-solid fa-circle-check"></i> PAYMENT CONFIRMED &amp; VERIFIED
+                </div>
+
+                <h2 class="success-modal-title">Payment Completed Successfully!</h2>
+                <p class="success-modal-subtitle">Your order has been verified and confirmed into production.</p>
+
+                <!-- Success Summary Card -->
+                <div class="success-summary-card">
+                    <div class="success-sum-row">
+                        <span class="sum-label">Amount Paid:</span>
+                        <strong class="sum-value sum-amount" id="upi-success-amount">₹0.00</strong>
+                    </div>
+                    <div class="success-sum-row">
+                        <span class="sum-label">Order ID:</span>
+                        <strong class="sum-value mono" id="upi-success-order-id">ORD-XXXXXXXX</strong>
+                    </div>
+                    <div class="success-sum-row">
+                        <span class="sum-label">Transaction Ref:</span>
+                        <span class="sum-value mono" id="upi-success-txn-id">PAY-XXXXXXXX</span>
+                    </div>
+                    <div class="success-sum-row">
+                        <span class="sum-label">Payment Status:</span>
+                        <span class="status-pill-paid"><i class="fa-solid fa-circle-check"></i> Completed • Verified</span>
+                    </div>
+                </div>
+
+                <!-- WhatsApp / SMS Dispatch Card -->
+                <div class="success-dispatch-alert">
+                    <div class="dispatch-alert-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div class="dispatch-alert-text">
+                        <strong>Official Tax Invoice Dispatched</strong>
+                        <p>A certified 1-page Tax Invoice PDF has been sent to your registered phone number via WhatsApp / SMS.</p>
+                    </div>
+                </div>
+
+                <!-- Success Actions -->
+                <div class="success-action-buttons">
+                    <button type="button" id="btn-success-download-pdf" onclick="openCustomerInvoiceModal()" class="btn-success-primary">
+                        <i class="fa-solid fa-file-pdf"></i> View &amp; Print Tax Invoice
+                    </button>
+                    <button type="button" id="btn-success-track" onclick="closeUpiModalAndTrack()" class="btn-success-secondary">
+                        <i class="fa-solid fa-truck-fast"></i> Track Shipment
+                    </button>
+                    <button type="button" onclick="closeUpiPaymentModal()" class="btn-success-tertiary">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Tax Invoice / Order Receipt Modal -->
+    <div class="modal-overlay invoice-modal-overlay" id="customer-invoice-modal">
+        <div class="modal-card invoice-modal-card">
+            <div class="invoice-modal-header no-print">
+                <div class="invoice-header-left">
+                    <button type="button" onclick="printCustomerInvoice()" class="btn-invoice-print">
+                        <i class="fa-solid fa-print"></i> Print / Save PDF
+                    </button>
+                    <button type="button" onclick="copyInvoiceDetails()" class="btn-invoice-copy" id="btn-copy-invoice"
+                        title="Copy text invoice details to clipboard">
+                        <i class="fa-regular fa-copy"></i> Copy Invoice Details
+                    </button>
+                    <h3 class="invoice-modal-title">
+                        <i class="fa-solid fa-file-invoice"></i> Tax Invoice & Order Receipt
+                    </h3>
+                </div>
+                <button type="button" class="invoice-close-btn" onclick="closeCustomerInvoiceModal()"
+                    aria-label="Close invoice">&times;</button>
+            </div>
+
+            <div class="modal-body invoice-modal-body" id="customer-invoice-printable">
+                <!-- Dynamically populated customer invoice HTML -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Minimalist Luxury Phone Sign In / Registration with OTP (Phase 1 Security) -->
+    <div class="modal-overlay auth-modal-overlay" id="auth-modal" role="dialog" aria-modal="true"
+        aria-labelledby="auth-modal-title">
+        <div class="modal-card auth-modal-card minimalist-auth-card">
+            <button type="button" class="close-modal-btn auth-close-btn" onclick="closeAuthModal()"
+                aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="auth-brand-header">
+                <div class="auth-brand-logo" id="auth-modal-title">BRAND<span>CLOTHES</span></div>
+                <p class="auth-subtext" id="auth-subtext">Enter your details to sign in or create an account</p>
+            </div>
+
+            <!-- Step 1: Name and Phone Input Form -->
+            <form id="phone-auth-form" onsubmit="handleSendOtp(event)">
+                <div class="form-group">
+                    <label for="auth-full-name">Full Name <span class="req">*</span></label>
+                    <div class="auth-input-wrapper">
+                        <span class="auth-input-prefix-icon"><i class="fa-regular fa-user"></i></span>
+                        <input type="text" id="auth-full-name" required placeholder="Enter your full name"
+                            autocomplete="name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-phone-number">Mobile Number <span class="req">*</span></label>
+                    <div class="auth-input-wrapper auth-phone-wrapper">
+                        <span class="auth-phone-tag">
+                            <i class="fa-solid fa-phone" style="font-size: 0.72rem; margin-right: 4px;"></i>+91
+                        </span>
+                        <input type="tel" id="auth-phone-number" required placeholder="Enter 10-digit mobile number"
+                            maxlength="10" autocomplete="tel">
+                    </div>
+                </div>
+
+                <div id="auth-validation-error" class="auth-error-msg" style="display:none;"></div>
+
+                <button type="submit" class="btn-phone-auth" id="btn-phone-auth-submit">
+                    <i class="fa-solid fa-shield-halved"></i> Get Verification Code
+                </button>
+
+                <p class="auth-terms-note">
+                    By continuing, you agree to BRAND CLOTHES' <a href="/#faq">Terms of Service</a> &amp; <a
+                        href="/#faq">Privacy Policy</a>
+                </p>
+            </form>
+
+            <!-- Step 2: 6-Digit OTP Verification Form -->
+            <form id="otp-verify-form" onsubmit="handleVerifyOtp(event)" style="display:none;">
+                <div class="otp-target-pill">
+                    <span>Code sent to <strong>+91 <span id="auth-otp-target-phone"></span></strong></span>
+                    <button type="button" class="otp-change-link" onclick="backToPhoneStep()">Change</button>
+                </div>
+
+                <div id="auth-dev-otp-hint" class="dev-otp-badge" style="display:none;">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Demo Code: <strong id="dev-otp-display">123456</strong></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-otp-code">Enter 6-Digit OTP <span class="req">*</span></label>
+                    <div class="auth-input-wrapper">
+                        <span class="auth-input-prefix-icon"><i class="fa-solid fa-key"></i></span>
+                        <input type="text" id="auth-otp-code" class="otp-code-input" required placeholder="••••••"
+                            maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" inputmode="numeric">
+                    </div>
+                </div>
+
+                <div id="otp-validation-error" class="auth-error-msg" style="display:none;"></div>
+
+                <button type="submit" class="btn-phone-auth" id="btn-otp-verify-submit">
+                    <i class="fa-solid fa-circle-check"></i> Verify &amp; Sign In
+                </button>
+
+                <div class="otp-resend-row">
+                    <span>Didn't receive code?</span>
+                    <button type="button" id="btn-resend-otp" class="btn-resend-otp" onclick="resendOtp()" disabled>
+                        Resend in <span id="otp-timer">30</span>s
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shopping Bag Drawer Modal -->
     <div class="cart-modal" id="cart-modal">
         <div class="cart-content">
             <div class="cart-header">
                 <h2>Your Shopping Bag</h2>
                 <span class="close-btn" id="close-cart">&times;</span>
             </div>
-            
+
             <div id="cart-items" class="cart-body"></div>
 
             <div class="shipping-section" id="shipping-form-container">
-                <h3>Shipping & Delivery Details</h3>
+                <h3>Delivery Address</h3>
                 <div class="form-group-sm">
                     <input type="text" id="cust-name" placeholder="Full Name *" required>
                 </div>
                 <div class="form-group-sm">
-                    <input type="text" id="cust-phone" placeholder="Phone Number *" required>
+                    <input type="tel" id="cust-phone" placeholder="Phone Number (10 Digits) *" required>
                 </div>
                 <div class="form-group-sm">
-                    <textarea id="cust-address" placeholder="Complete Delivery Address *" rows="2" required></textarea>
+                    <textarea id="cust-address" placeholder="Complete Street Address *" rows="2" required></textarea>
                 </div>
                 <div class="form-row-sm">
                     <input type="text" id="cust-city" placeholder="City *" required>
                     <input type="text" id="cust-pincode" placeholder="Pincode *" required>
+                </div>
+            </div>
+
+            <!-- Payment Method Selection (AG Elements Style) -->
+            <div class="checkout-payment-methods-section" id="checkout-payment-methods">
+                <h3>Payment Method</h3>
+                <div class="method-cards-group">
+                    <!-- Option 1: Razorpay Online (UPI, Cards, NetBanking) -->
+                    <label class="method-card active" id="method-card-razorpay" onclick="selectCheckoutMethod('razorpay')">
+                        <div class="method-card-top">
+                            <input type="radio" name="checkout_payment_mode" id="pay-mode-razorpay" value="razorpay" checked>
+                            <div class="method-card-info">
+                                <span class="method-card-title">UPI / Credit Card / Debit Card / Net Banking</span>
+                                <span class="method-card-subtitle">Secure instant payment via Razorpay</span>
+                            </div>
+                        </div>
+                        <div class="method-icons-strip">
+                            <span class="m-pill"><i class="fa-brands fa-google-pay"></i> GPay</span>
+                            <span class="m-pill"><i class="fa-solid fa-mobile-screen"></i> PhonePe</span>
+                            <span class="m-pill"><i class="fa-solid fa-wallet"></i> Paytm</span>
+                            <span class="m-pill"><i class="fa-regular fa-credit-card"></i> Cards</span>
+                            <span class="m-pill"><i class="fa-solid fa-building-columns"></i> NetBanking</span>
+                        </div>
+                    </label>
+
+                    <!-- Option 2: Cash on Delivery (COD) -->
+                    <label class="method-card" id="method-card-cod" onclick="selectCheckoutMethod('cod')">
+                        <div class="method-card-top">
+                            <input type="radio" name="checkout_payment_mode" id="pay-mode-cod" value="cod">
+                            <div class="method-card-info">
+                                <span class="method-card-title">Cash on Delivery (COD)</span>
+                                <span class="method-card-subtitle">Pay in cash when your order is delivered to your doorstep</span>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- 4 Trust Badges matching AG Elements -->
+                <div class="checkout-trust-badges">
+                    <span><i class="fa-solid fa-shield-halved" style="color:#10b981;"></i> 100% Secure Payment</span>
+                    <span><i class="fa-solid fa-certificate" style="color:#10b981;"></i> Certified Quality</span>
+                    <span><i class="fa-solid fa-truck-fast" style="color:#10b981;"></i> Express Delivery</span>
+                    <span><i class="fa-solid fa-rotate-left" style="color:#10b981;"></i> 7-Day Easy Returns</span>
                 </div>
             </div>
 
@@ -210,55 +975,73 @@
                     <span>Total Amount:</span>
                     <strong>₹<span id="cart-total">0.00</span></strong>
                 </div>
-                <button class="btn-checkout" onclick="checkoutWithRazorpay()">Complete Order & Pay</button>
+                <button class="btn-checkout" id="btn-pay-now" onclick="initiateCheckout()">
+                    <i class="fa-solid fa-lock"></i> Proceed to Pay Online
+                </button>
             </div>
         </div>
     </div>
 
+    <!-- Footer -->
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-col">
                 <a href="#" class="logo light">BRAND<span>CLOTHES</span></a>
-                <p>Premium everyday wear inspired by modern streetwear trends. Quality crafted for style and performance.</p>
+                <p>Premium everyday wear inspired by modern streetwear culture. Crafted for enduring style, comfort, and
+                    distinction.</p>
             </div>
             <div class="footer-col">
                 <h4>Quick Links</h4>
                 <a href="#hero">Home</a>
                 <a href="#shop">Collection</a>
                 <a href="javascript:void(0)" onclick="openSizeGuide()">Size Chart</a>
+                <a href="javascript:void(0)" onclick="openTrackModal()">Track Order</a>
             </div>
             <div class="footer-col">
                 <h4>Customer Service</h4>
-                <a href="#faq">Shipping & Delivery</a>
-                <a href="#faq">Returns & Exchanges</a>
-                <a href="#">Privacy Policy</a>
+                <a href="#faq">Shipping Policy</a>
+                <a href="#faq" onclick="openReturnsModal(); return false;">Returns & Replacements</a>
+                <a href="#faq">Payment Security</a>
             </div>
             <div class="footer-col">
                 <h4>Connect With Us</h4>
                 <div class="social-links">
-                    <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="https://twitter.com" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://www.instagram.com/brandclothes.store?exln=Mnh3OXE3Z3J6NWc2" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><i
+                            class="fa-brands fa-facebook"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noreferrer" aria-label="Twitter"><i
+                            class="fa-brands fa-x-twitter"></i></a>
                 </div>
             </div>
         </div>
         <div class="footer-bottom">
-            &copy; 2026 BRAND CLOTHES. All rights reserved.
+            &copy; 2026 BRAND CLOTHES. All rights reserved. Built with Corporate Enterprise Engineering.
         </div>
     </footer>
 
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-    <script src="/js/main.js"></script>
-    <script>
-        document.getElementById('mobile-toggle').addEventListener('click', function() {
-            document.getElementById('nav-menu').classList.toggle('active');
-        });
-    </script>
-
-    <a href="https://wa.me/918237885435?text=Hi%20BRAND%20CLOTHES,%20I%20have%20a%20query%20about%20a%20product!" 
-       target="_blank" 
-       class="whatsapp-float">
+    <!-- Floating WhatsApp Support -->
+    <a href="https://wa.me/919272433714?text=Hi%20BRAND%20CLOTHES,%20I%20have%20an%20order%20inquiry!" target="_blank"
+        rel="noopener noreferrer" class="whatsapp-float" aria-label="Contact on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
+
+    <!-- Scripts -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="/js/main.js?v=2.7"></script>
+    <script>
+        const mobileToggle = document.getElementById('mobile-toggle');
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', function () {
+                if (typeof openMobileDrawer === 'function') {
+                    openMobileDrawer();
+                } else {
+                    const nav = document.getElementById('nav-menu');
+                    if (nav) nav.classList.toggle('active');
+                }
+            });
+        }
+    </script>
 </body>
+
 </html>

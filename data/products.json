@@ -10,12 +10,14 @@
   },
   {
     "_id": "PROD-1789049591005",
-    "name": " Hunter Green,  medium-weight woven fabric, cotton-linen blend, natural handfeel.",
-    "price": 500,
+    "name": "Hunter Green,  medium-weight woven fabric, cotton-linen blend, natural handfeel.",
+    "price": 50,
     "category": "t-shirts",
     "stockBadge": "Only 4 Left",
     "image": "",
-    "video": "/uploads/1789049717087.mp4"
+    "video": "/uploads/1789049717087.mp4",
+    "description": "",
+    "updatedAt": "2026-09-17T08:46:57.351Z"
   },
   {
     "_id": "PROD-1789050259123",
@@ -52,5 +54,45 @@
     "stockBadge": "Trending",
     "image": "/uploads/1789051717878.jpg",
     "video": ""
+  },
+  {
+    "_id": "PROD-1790259400001",
+    "name": "Nostalgia Noise '94 Washed Heavyweight Oversized Graphic Tee (280 GSM)",
+    "price": 1299,
+    "category": "oversized",
+    "stockBadge": "New Arrival",
+    "image": "/uploads/collection_vintage_oversized_tee.jpg",
+    "video": "",
+    "description": "Crafted from 280 GSM luxury combed cotton with an authentic acid-washed finish and vintage tour graphic print. Features a drop-shoulder relaxed silhouette designed for streetwear enthusiasts."
+  },
+  {
+    "_id": "PROD-1790259400002",
+    "name": "Essential 450 GSM French Terry Boxy Heavyweight Hoodie in Washed Mocha",
+    "price": 2499,
+    "category": "hoodies",
+    "stockBadge": "Best seller",
+    "image": "/uploads/collection_luxury_mocha_hoodie.jpg",
+    "video": "",
+    "description": "Ultra-heavyweight 450 GSM French Terry cotton hoodie with ribbed hems, double-layered hood, and seamless kangaroo pocket. Custom vintage washed mocha hue for everyday luxury."
+  },
+  {
+    "_id": "PROD-1790259400003",
+    "name": "Tactical Multi-Pocket Relaxed Wide-Leg Cargo Pants in Stealth Matte Black",
+    "price": 1899,
+    "category": "pants",
+    "stockBadge": "Trending",
+    "image": "/uploads/collection_tactical_cargo_pants.jpg",
+    "video": "",
+    "description": "Engineered with durable matte cotton ripstop, featuring 3D modular cargo pockets, articulated knees, and toggle drawstring cuffs for customizable styling."
+  },
+  {
+    "_id": "PROD-1790259400004",
+    "name": "Osaka Minimalist Kanji Heavy Cotton Drop-Shoulder Oversized T-Shirt",
+    "price": 1199,
+    "category": "oversized",
+    "stockBadge": "Selling Fast",
+    "image": "/uploads/collection_osaka_minimal_tee.jpg",
+    "video": "",
+    "description": "Minimal luxury Japanese street aesthetic featuring precision chest typography and geometric iconography. 260 GSM organic cotton in clean bone white."
   }
 ]

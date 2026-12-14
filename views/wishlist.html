@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | BRAND CLOTHES Luxury Apparel</title>
+    <meta name="description" content="View and manage your saved luxury streetwear apparel items at BRAND CLOTHES. Move favorite styles to your shopping bag with ease.">
+    <link rel="stylesheet" href="/css/style.css?v=2.7">
+    <!-- FontAwesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Font Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">BRAND<span>CLOTHES</span></a>
+            
+            <nav class="nav-links" id="nav-menu">
+                <a href="/">Home</a>
+                <a href="/#shop">Collection</a>
+                <a href="/wishlist" class="active" style="color: #e11d48; font-weight: 700;">Wishlist</a>
+                <a href="/profile">My Account</a>
+                <a href="/#reviews">Reviews</a>
+                <a href="/#faq">FAQ</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="track-btn-nav" onclick="openTrackModal()" title="Track Your Order">
+                    <i class="fa-solid fa-truck-fast"></i> <span>Track Order</span>
+                </button>
+                <a href="/wishlist" class="wishlist-icon active" id="wishlist-btn" title="View Saved Wishlist" style="color: #e11d48;">
+                    <i class="fa-solid fa-heart"></i>
+                    <span id="wishlist-count">0</span>
+                </a>
+                <div class="cart-icon" id="cart-btn" title="View Shopping Bag">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count">0</span>
+                </div>
+                <a href="/profile" class="profile-nav-btn" id="profile-nav-btn" title="My Account / Profile">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+                <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Wishlist Container -->
+    <main class="container wishlist-page">
+        <div class="wishlist-header-banner">
+            <div>
+                <h1><i class="fa-solid fa-heart"></i> MY WISHLIST</h1>
+                <p style="color: var(--text-muted); margin-top: 4px; font-size: 0.95rem;">Curate and save your signature apparel styles for easy ordering.</p>
+            </div>
+            <span class="wishlist-count-label" id="wishlist-header-count"><i class="fa-solid fa-spinner fa-spin"></i> Loading saved items...</span>
+        </div>
+
+        <!-- Dynamic Wishlist Cards Grid / Empty State -->
+        <div id="wishlist-items-container">
+            <div style="text-align:center; padding: 60px 20px; color: var(--text-muted);">
+                <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2.5rem; color: #e11d48; margin-bottom: 14px;"></i>
+                <p>Loading your saved wishlist items...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Shopping Bag Drawer Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Shopping Bag</h2>
+                <span class="close-btn" id="close-cart">&times;</span>
+            </div>
+            
+            <div id="cart-items" class="cart-body"></div>
+
+            <div class="shipping-section" id="shipping-form-container">
+                <h3>Delivery Address</h3>
+                <div class="form-group-sm">
+                    <input type="text" id="cust-name" placeholder="Full Name *" required>
+                </div>
+                <div class="form-group-sm">
+                    <input type="tel" id="cust-phone" placeholder="Phone Number (10 Digits) *" required>
+                </div>
+                <div class="form-group-sm">
+                    <textarea id="cust-address" placeholder="Complete Street Address *" rows="2" required></textarea>
+                </div>
+                <div class="form-row-sm">
+                    <input type="text" id="cust-city" placeholder="City *" required>
+                    <input type="text" id="cust-pincode" placeholder="Pincode *" required>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>Total Amount:</span>
+                    <strong>₹<span id="cart-total">0.00</span></strong>
+                </div>
+                <button class="btn-checkout" id="btn-pay-now" onclick="window.location.href = '/#shop'">Continue to Checkout on Store</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Order Tracking Modal (Clean Card Style) -->
+    <div class="modal-overlay track-modal-overlay" id="track-order-modal" role="dialog" aria-modal="true" aria-labelledby="track-modal-title">
+        <div class="modal-card track-modal-card">
+            <button type="button" class="track-close-btn" id="close-track-order" onclick="closeTrackModal()" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="track-header">
+                <h2 id="track-modal-title">Track Your Order</h2>
+                <p>Enter your Order ID received at checkout to view real-time status.</p>
+            </div>
+
+            <form class="track-form" onsubmit="event.preventDefault(); handleTrackOrder();">
+                <input type="text" id="track-order-input" placeholder="e.g. ORD-178912..." autocomplete="off" spellcheck="false" required>
+                <button type="submit" class="btn-track-submit" id="btn-track-submit">Track</button>
+            </form>
+
+            <div id="track-order-result" class="tracking-result-area" style="display: none;">
+                <!-- Tracking steps dynamically rendered -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="/" class="logo light">BRAND<span>CLOTHES</span></a>
+                <p>Premium everyday wear inspired by modern streetwear culture. Crafted for enduring style, comfort, and distinction.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
+                <a href="/#shop">Collection</a>
+                <a href="/wishlist">My Wishlist</a>
+                <a href="javascript:void(0)" onclick="openTrackModal()">Track Order</a>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <a href="/#faq">Shipping Policy</a>
+                <a href="/#faq">Returns & Replacements</a>
+                <a href="/#faq">Payment Security</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/brandclothes.store?exln=Mnh3OXE3Z3J6NWc2" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noreferrer" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 BRAND CLOTHES. All rights reserved. Built with Corporate Enterprise Engineering.
+        </div>
+    </footer>
+
+    <!-- Wishlist Page Script -->
+    <script src="/js/wishlist.js?v=2.7"></script>
+</body>
+</html>
